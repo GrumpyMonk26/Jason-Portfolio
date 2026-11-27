@@ -1,0 +1,116 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, work, netSuiteProjects, projects, skills } from '../data/site';
+
+const featuredProject = netSuiteProjects.find((project) => project.presentation === 'featured');
+const selectedProjects = ['Customer ID Automation']
+  .map((name) => netSuiteProjects.find((project) => project.name === name))
+  .filter(Boolean);
+---
+<Base>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">NetSuite Developer · Web Developer</p>
+      <h1>NetSuite development that makes business processes work better.</h1>
+      <p class="lede">
+        I'm Jason, a NetSuite developer focused on SuiteScript, workflow automation and tools that
+        help teams get more from their ERP. I also build useful, responsive websites and web apps
+        with modern JavaScript tools.
+      </p>
+      <p class="actions">
+        <a class="btn" href="#contact">Discuss a NetSuite project</a>
+        <a class="btn-quiet" href="#experience">View experience</a>
+      </p>
+    </div>
+    <figure class="snippet">
+      <figcaption>NetSuite development</figcaption>
+      <div class="focus-list">
+        <p><strong>Automation</strong><span>SuiteScript · User Events · Map/Reduce</span></p>
+        <p><strong>Documents</strong><span>Advanced PDF · FreeMarker</span></p>
+        <p><strong>Platform tools</strong><span>Saved Searches · SuiteFlow · Portlets</span></p>
+      </div>
+    </figure>
+  </section>
+
+  <section id="netsuite-work" class="band">
+    <h2>Selected NetSuite work</h2>
+    <div class="band-body">
+      <div class="case-grid home-case-grid">
+        {featuredProject && (
+          <article class="case-card">
+            <p class="case-category">Featured case study | {featuredProject.category}</p>
+            <h3>{featuredProject.name}</h3>
+            <p class="case-summary">{featuredProject.summary}</p>
+            <p class="case-read-link"><a href="/netsuite/#commercial-invoice-automation">Read the full case study</a></p>
+            <ul class="chips" aria-label="Technologies used">
+              {featuredProject.stack.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+        )}
+        {selectedProjects.map((project) => project && (
+          <article class="case-card">
+            <p class="case-category">{project.category}</p>
+            <h3>{project.href ? <a href={project.href}>{project.name}</a> : project.name}</h3>
+            <p class="case-summary">{project.summary}</p>
+            {project.href && <p class="case-read-link"><a href={project.href}>Read the full case study</a></p>}
+            <ul class="chips" aria-label="Technologies used">
+              {project.stack.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+      <p class="case-cta"><a class="btn" href="/netsuite/">View all NetSuite work</a></p>
+    </div>
+  </section>
+
+  <section id="experience" class="band">
+    <h2>Professional experience</h2>
+    <div class="band-body">
+      {work.map((job) => (
+        <article class="job">
+          <h3>{job.role}</h3>
+          <p class="meta">{job.org}, {job.period}</p>
+          <ul>{job.points.map((p) => <li>{p}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="web-projects" class="band">
+    <h2>Web projects</h2>
+    <div class="band-body">
+      {projects.map((pr) => (
+        <article class="project">
+          <h3>{pr.href ? <a href={pr.href}>{pr.name}</a> : pr.name}</h3>
+          <p class="meta">{pr.stack}</p>
+          <p>{pr.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="skills" class="band">
+    <h2>Technical skills</h2>
+    <div class="band-body">
+      {skills.map((s) => (
+        <div class="skill-row">
+          <h3>{s.group}</h3>
+          <ul class="chips">{s.items.map((i) => <li>{i}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="contact" class="band">
+    <h2>Contact</h2>
+    <div class="band-body">
+      <p class="lede">
+        Looking for NetSuite development support or a web developer? Email me at
+        <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+      <ul class="links">
+        {site.links.map((l) => <li><a href={l.href} rel="me noopener">{l.label}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

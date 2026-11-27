@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import { netSuiteProjects } from '../data/site';
+
+const featuredProject = netSuiteProjects.find((project) => project.presentation === 'featured');
+const completedProjects = netSuiteProjects.filter((project) => !project.presentation);
+const technicalProjects = netSuiteProjects.filter((project) => project.presentation === 'technical');
+---
+<Base
+  title="NetSuite Development Work | Jason Evans"
+  description="Selected NetSuite development work by Jason Evans, including SuiteScript automation, Map/Reduce, Advanced PDF customisation, data management and technical investigations."
+>
+  <section class="page-intro">
+    <p class="eyebrow">NetSuite development portfolio</p>
+    <h1>NetSuite work</h1>
+    <p class="lede">A selection of SuiteScript automations, document customisations, data work and troubleshooting from my NetSuite experience.</p>
+    <p><a class="btn-quiet" href="/#netsuite-work">Back to selected work</a></p>
+  </section>
+
+  {featuredProject && <section class="band case-page-section">
+    <h2>Featured case study</h2>
+    <div class="band-body">
+      <article class="case-card" id="commercial-invoice-automation">
+        <p class="case-category">{featuredProject.category}</p>
+        <h3>{featuredProject.name}</h3>
+        <p class="case-summary">{featuredProject.summary}</p>
+        <p class="case-detail"><strong>The challenge</strong>{featuredProject.challenge}</p>
+        <p class="case-detail"><strong>The solution</strong>{featuredProject.solution}</p>
+        <p class="case-detail"><strong>Business value</strong>{featuredProject.value}</p>
+        <ul class="chips" aria-label="Technologies used">
+          {featuredProject.stack.map((item) => <li>{item}</li>)}
+        </ul>
+      </article>
+    </div>
+  </section>}
+
+  <section class="band case-page-section">
+    <h2>Case studies</h2>
+    <div class="band-body case-grid">
+      {completedProjects.map((project) => (
+        <article class="case-card">
+          <p class="case-category">{project.category}</p>
+          <h3>{project.href ? <a href={project.href}>{project.name}</a> : project.name}</h3>
+          <p class="case-summary">{project.summary ?? project.text}</p>
+          {project.href && <p class="case-read-link"><a href={project.href}>Read the full case study</a></p>}
+          {project.challenge && <details class="case-details">
+            <summary>Read the case study</summary>
+            <p class="case-detail"><strong>The challenge</strong>{project.challenge}</p>
+            <p class="case-detail"><strong>The solution</strong>{project.solution}</p>
+            <p class="case-detail"><strong>Business value</strong>{project.value}</p>
+          </details>}
+          <ul class="chips" aria-label="Technologies used">
+            {project.stack.map((item) => <li>{item}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="band case-page-section">
+    <h2>Technical investigations</h2>
+    <div class="band-body">
+      <p class="case-group-intro">These examples cover investigation and troubleshooting. Exploratory work is labelled clearly where it was not a confirmed completed implementation.</p>
+      <div class="case-grid">
+        {technicalProjects.map((project) => (
+          <article class="case-card technical-case">
+            <p class="case-category">{project.category}</p>
+            <h3>{project.name}</h3>
+            <p class="case-summary">{project.summary}</p>
+            <details class="case-details">
+              <summary>Read the investigation</summary>
+              <p class="case-detail"><strong>The challenge</strong>{project.challenge}</p>
+              <p class="case-detail"><strong>What I investigated</strong>{project.solution}</p>
+              <p class="case-detail"><strong>Outcome</strong>{project.value}</p>
+            </details>
+            {project.note && <p class="case-note">{project.note}</p>}
+            <ul class="chips" aria-label="Technologies used">
+              {project.stack.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="case-page-cta">
+    <h2>Need NetSuite development support?</h2>
+    <a class="btn" href="/#contact">Get in touch</a>
+  </section>
+</Base>

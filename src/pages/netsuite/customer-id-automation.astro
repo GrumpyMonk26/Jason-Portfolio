@@ -1,0 +1,72 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base
+  title="Customer ID Automation | NetSuite Case Study | Jason Evans"
+  description="A SuiteScript 2.0 Map/Reduce solution for automating Customer ID updates across existing NetSuite customer records."
+>
+  <article class="detail-page">
+    <header class="detail-hero">
+      <p class="eyebrow">NetSuite development | SuiteScript 2.0 | Map/Reduce</p>
+      <h1>Customer ID Automation</h1>
+      <p class="lede">A repeatable bulk update process for customer identification information in NetSuite.</p>
+      <ul class="chips" aria-label="Technologies used">
+        <li>SuiteScript 2.0</li>
+        <li>Map/Reduce</li>
+        <li>N/search</li>
+        <li>N/record</li>
+        <li>Customer Records</li>
+      </ul>
+      <p class="detail-back"><a href="/netsuite/">Back to all NetSuite work</a></p>
+    </header>
+
+    <div class="detail-content">
+      <section>
+        <h2>Project overview</h2>
+        <p>Developed a custom NetSuite automation to streamline updating Customer IDs across existing customer records. The project focused on reducing manual administration, improving data consistency and processing records in bulk.</p>
+        <p>Using NetSuite's Map/Reduce architecture, the solution processed customer records systematically instead of relying on individual record updates or one long-running execution.</p>
+      </section>
+
+      <section>
+        <h2>The challenge</h2>
+        <p>Maintaining customer identification information across an established NetSuite environment becomes harder as the number of records grows. Updating records one at a time takes effort and can lead to inconsistent data. Bulk changes also need an approach suited to NetSuite's execution and governance limits, and one that can be repeated when future updates are needed.</p>
+      </section>
+
+      <section>
+        <h2>The solution</h2>
+        <p>I developed a SuiteScript 2.0 Map/Reduce script to automate Customer ID updates across existing customer records.</p>
+        <ol>
+          <li><strong>Find records:</strong> Used NetSuite search functionality to identify customer records that required processing.</li>
+          <li><strong>Process in stages:</strong> Used Map/Reduce to distribute customer records across individual processing units rather than handling all records in one execution.</li>
+          <li><strong>Apply updates:</strong> Used NetSuite record functionality to update the relevant customer information programmatically.</li>
+          <li><strong>Support bulk processing:</strong> Used NetSuite's native processing and governance capabilities to make the approach suitable for larger data maintenance tasks.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Technical implementation</h2>
+        <ul>
+          <li>Retrieved customer records with <code>N/search</code>.</li>
+          <li>Processed records through the Map/Reduce framework.</li>
+          <li>Updated customer information with <code>N/record</code>.</li>
+          <li>Used NetSuite's native script execution architecture for bulk processing.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Business value</h2>
+        <ul>
+          <li>Reduced the need to update customer records individually.</li>
+          <li>Applied changes through a central, repeatable process.</li>
+          <li>Used an architecture suited to processing multiple records within NetSuite.</li>
+          <li>Made future customer data maintenance easier to manage.</li>
+        </ul>
+      </section>
+
+      <section class="detail-outcome">
+        <h2>Outcome</h2>
+        <p>Successfully developed a Map/Reduce solution to automate Customer ID updates across existing NetSuite customer records. The project demonstrates how SuiteScript and NetSuite's native processing framework can simplify repetitive administration and support more consistent data management.</p>
+      </section>
+    </div>
+  </article>
+</Base>
