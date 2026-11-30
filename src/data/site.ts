@@ -8,8 +8,6 @@ export const site = {
   links: [
     { label: 'GitHub', href: 'https://github.com/GrumpyMonk26' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/jason-evans-26a19a192/' },
-    { label: 'dev.to', href: 'https://dev.to/evans_webdev' },
-    { label: 'X / Twitter', href: 'https://twitter.com/Evans_webDev' },
   ],
 };
 
