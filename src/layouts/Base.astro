@@ -13,6 +13,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <meta name="theme-color" content="#eff2f1" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={`${site.name} | Professional Portfolio`} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
@@ -31,6 +32,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <header class="top">
       <a class="brand" href="/">{site.name}</a>
       <nav aria-label="Main">
+        <a href="/">Portfolio</a>
         <a href="/netsuite/">NetSuite work</a>
         <a href="/#experience">Experience</a>
         <a href="/#web-projects">Web projects</a>
@@ -40,7 +42,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     </header>
     <main id="main"><slot /></main>
     <footer class="foot">
-      <p>&copy; {new Date().getFullYear()} {site.name}. Built with Astro.</p>
+      <p>&copy; {new Date().getFullYear()} {site.name}. Professional portfolio showcasing NetSuite development and web projects. Built with Astro.</p>
     </footer>
   </body>
 </html>

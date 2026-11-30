@@ -1,9 +1,9 @@
 // All editable content lives here. Items marked TODO need your real details.
 export const site = {
   name: 'Jason Evans',
-  title: 'Jason Evans | NetSuite & Web Developer',
+  title: 'Jason Evans | Professional Portfolio | NetSuite & Web Development',
   description:
-    'Jason Evans is a NetSuite developer focused on SuiteScript and business process automation, with additional experience building websites and web apps.',
+    'Professional portfolio of Jason Evans, showcasing NetSuite development, SuiteScript automation, ERP solutions, web development projects and technical case studies.',
   email: 'hello@jasonevans.dev', // TODO: confirm
   links: [
     { label: 'GitHub', href: 'https://github.com/GrumpyMonk26' },
@@ -14,8 +14,8 @@ export const site = {
 export const work = [
   {
     role: 'NetSuite Developer',
-    org: 'Your company', // TODO
-    period: 'Start year to present', // TODO
+    org: '',
+    period: '',
     points: [
       'Write User Event Scripts that apply business rules as Sales Orders, Transfer Orders and Item Fulfillments are saved.',
       'Build Suitelets and custom portlets that give teams the views and tools NetSuite does not ship with.',
@@ -25,7 +25,7 @@ export const work = [
   },
   {
     role: 'Freelance Web Developer',
-    org: 'Signpost Services', // TODO: confirm this is still current
+    org: 'Signpost Services',
     period: 'July 2020 to present',
     points: [
       'Responsive sites for small clients, built with HTML, CSS, JavaScript, React and Gatsby.',

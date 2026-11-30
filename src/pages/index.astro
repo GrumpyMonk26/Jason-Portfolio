@@ -10,26 +10,44 @@ const selectedProjects = ['Customer ID Automation']
 <Base>
   <section class="hero">
     <div class="hero-copy">
-      <p class="eyebrow">NetSuite Developer · Web Developer</p>
-      <h1>NetSuite development that makes business processes work better.</h1>
+      <p class="eyebrow">Professional portfolio · NetSuite & Web Development</p>
+      <h1>Practical technology. Better business processes. Thoughtful digital experiences.</h1>
       <p class="lede">
-        I'm Jason, a NetSuite developer focused on SuiteScript, workflow automation and tools that
-        help teams get more from their ERP. I also build useful, responsive websites and web apps
-        with modern JavaScript tools.
+        I'm Jason Evans, a NetSuite Developer specialising in SuiteScript, ERP automation and
+        tailored solutions that help businesses work more effectively. This portfolio brings
+        together selected development projects, technical case studies and web work.
+      </p>
+      <p>
+        Alongside my NetSuite work, I design and build responsive websites and web applications
+        using modern JavaScript technologies.
       </p>
       <p class="actions">
-        <a class="btn" href="#contact">Discuss a NetSuite project</a>
-        <a class="btn-quiet" href="#experience">View experience</a>
+        <a class="btn" href="#netsuite-work">Explore my work</a>
+        <a class="btn-quiet" href="#contact">Get in touch</a>
       </p>
     </div>
     <figure class="snippet">
-      <figcaption>NetSuite development</figcaption>
+      <figcaption>Areas of expertise</figcaption>
       <div class="focus-list">
-        <p><strong>Automation</strong><span>SuiteScript · User Events · Map/Reduce</span></p>
-        <p><strong>Documents</strong><span>Advanced PDF · FreeMarker</span></p>
-        <p><strong>Platform tools</strong><span>Saved Searches · SuiteFlow · Portlets</span></p>
+        <p><strong>NetSuite development</strong><span>SuiteScript · User Events · Map/Reduce</span></p>
+        <p><strong>ERP solutions</strong><span>Workflow automation · Saved Searches · Suitelets</span></p>
+        <p><strong>Web development</strong><span>Astro · React · JavaScript · Responsive design</span></p>
       </div>
     </figure>
+  </section>
+
+  <section class="portfolio-intro band">
+    <h2>About this portfolio</h2>
+    <div class="band-body">
+      <p class="lede">
+        A practical overview of my professional experience, technical skills and selected work.
+      </p>
+      <p>
+        The case studies describe the problem, the approach taken and the value delivered.
+        Exploratory investigations are identified separately from completed implementations,
+        so the work is presented with clarity and context.
+      </p>
+    </div>
   </section>
 
   <section id="netsuite-work" class="band">
@@ -69,7 +87,9 @@ const selectedProjects = ['Customer ID Automation']
       {work.map((job) => (
         <article class="job">
           <h3>{job.role}</h3>
-          <p class="meta">{job.org}, {job.period}</p>
+          {(job.org || job.period) && (
+            <p class="meta">{[job.org, job.period].filter(Boolean).join(' · ')}</p>
+          )}
           <ul>{job.points.map((p) => <li>{p}</li>)}</ul>
         </article>
       ))}

@@ -80,6 +80,9 @@ a:hover { color: var(--teal-dark); }
 .band-body h3 { font-size: 1.3rem; }
 .band > h2 { max-width: 10ch; }
 .meta { color: var(--muted); font-size: 1rem; margin: 0.15rem 0 0.75rem; }
+.portfolio-intro { background: rgba(255, 255, 255, 0.42); }
+.portfolio-intro .lede { font-family: var(--display); font-weight: 600; font-size: 1.35rem; line-height: 1.4; }
+.hero-copy > p:not(.eyebrow):not(.lede) { max-width: 60ch; }
 
 .job, .project { margin-bottom: 2.5rem; }
 .job:last-child, .project:last-child { margin-bottom: 0; }
